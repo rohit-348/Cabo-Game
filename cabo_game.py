@@ -29,7 +29,6 @@ html, body, .stApp, .stApp p, .stApp label, .stApp input,
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
-/* Deep Emerald Casino Felt Table Background */
 .stApp {
   background: radial-gradient(circle at 50% 25%, #065F46 0%, #064E3B 45%, #022C22 100%) !important;
   color: #F8FAFC !important;
@@ -45,7 +44,7 @@ html, body, .stApp, .stApp p, .stApp label, .stApp input,
   max-width: 960px !important;
 }
 
-/* CRITICAL FOR MOBILE: Prevent Streamlit columns from stacking vertically on phones! */
+/* CRITICAL FOR MOBILE: Keep columns side-by-side on phones */
 div[data-testid="stHorizontalBlock"] {
   display: flex !important;
   flex-direction: row !important;
@@ -58,7 +57,6 @@ div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {
   flex: 1 1 0% !important;
   width: auto !important;
 }
-/* Proportional column ratios on mobile for center table (Deck | Discard | Controls) */
 .center-table-marker + div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(1) {
   flex: 0.88 1 0% !important;
 }
@@ -69,7 +67,6 @@ div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {
   flex: 1.85 1 0% !important;
 }
 
-/* Compact vertical spacing between blocks */
 div[data-testid="stVerticalBlock"] {
   gap: 0.32rem !important;
 }
@@ -78,7 +75,6 @@ div[data-testid="stVerticalBlock"] {
   color: #F8FAFC !important;
 }
 
-/* Compact Touch-Friendly Game Buttons */
 .stButton > button, [data-testid="stPopover"] > button {
   border-radius: 9px !important;
   font-weight: 800 !important;
@@ -107,7 +103,6 @@ div[data-testid="stVerticalBlock"] {
   opacity: 0.42 !important;
 }
 
-/* Inputs & Selectboxes */
 div[data-testid="stTextInput"] input,
 div[data-baseweb="select"] > div {
   background: rgba(2, 44, 34, 0.92) !important;
@@ -127,7 +122,6 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
   padding: 0.45rem 0.55rem !important;
 }
 
-/* Top Slim Casino Header Bar */
 .cabo-topbar {
   background: linear-gradient(135deg, #022C22 0%, #064E3B 50%, #022C22 100%);
   border: 1.5px solid #F59E0B;
@@ -164,7 +158,6 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
   letter-spacing: 0.08em;
 }
 
-/* Single-Line Turn Status HUD */
 .hud-bar {
   border-radius: 9px;
   padding: 5px 10px;
@@ -194,7 +187,6 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
   50% { box-shadow: 0 0 18px rgba(252, 165, 165, 0.9); }
 }
 
-/* Compact Opponent Seat Pods */
 .seat-pod {
   background: rgba(2, 44, 34, 0.82);
   border: 1px solid rgba(167, 243, 208, 0.28);
@@ -222,7 +214,6 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
   display: inline-block;
 }
 
-/* Compact Playing Cards Sized for Zero-Scroll Phone Screen */
 .play-card {
   border-radius: 10px;
   padding: 5px 6px;
@@ -270,7 +261,6 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
   color: #FDE68A !important;
 }
 
-/* Compact Ornate Royal Card Back */
 .card-back-royal {
   border-radius: 10px;
   padding: 5px;
@@ -312,7 +302,6 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
   box-shadow: 0 2px 0 #1E1B4B, 0 3px 0 #F59E0B, 0 6px 12px rgba(0, 0, 0, 0.5) !important;
 }
 
-/* Compact Live Ticker */
 .ticker-line {
   font-size: 0.68rem;
   color: #D1FAE5 !important;
@@ -538,7 +527,7 @@ def finish_turn(room: dict) -> None:
     room["temp_peek"] = None
     room["turn_stage"] = "CHOOSE_DRAW"
 
-    if room["cabo_caller"] is not None:
+    if room.get("cabo_caller") is not None:
         room["final_turns_left"] -= 1
         if room["final_turns_left"] <= 0:
             end_round(room)
@@ -557,7 +546,7 @@ def end_round(room: dict) -> None:
         scores.append((p, hand_pts))
 
     min_pts = min(s for _, s in scores)
-    caller_id = room["cabo_caller"]
+    caller_id = room.get("cabo_caller")
 
     for p, hand_pts in scores:
         if p["id"] == caller_id:
@@ -609,7 +598,7 @@ def render_rules_popover() -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Lobby View (Compact Single-Screen Phone Entry)
+# Lobby View
 # --------------------------------------------------------------------------- #
 def render_lobby() -> None:
     cleanup_stale_rooms()
@@ -747,6 +736,10 @@ def render_live_table(code: str, pid: str) -> None:
                 st.rerun()
             return
 
+        # Migrate legacy key if present
+        if "caho_caller" in room and "cabo_caller" not in room:
+            room["cabo_caller"] = room.pop("caho_caller")
+
         me = next((p for p in room["players"] if p["id"] == pid), None)
         if me is None:
             st.session_state["room_code"] = ""
@@ -855,10 +848,11 @@ def render_live_table(code: str, pid: str) -> None:
                 unsafe_allow_html=True,
             )
 
+            caller_id = room.get("cabo_caller")
             ranked = sorted(room["players"], key=lambda x: x["total_score"])
             for rank_i, p in enumerate(ranked, start=1):
                 medal = "🥇" if rank_i == 1 else ("🥈" if rank_i == 2 else ("🥉" if rank_i == 3 else f"#{rank_i}"))
-                caller_badge = " 📣CABO" if p["id"] == room["caho_caller"] else ""
+                caller_badge = " 📣CABO" if p["id"] == caller_id else ""
                 cards_str = " ".join(f"[{c['rank']}{c['suit']}:{c['points']}]" for c in p["hand"])
                 st.markdown(
                     f'<div class="ticker-line">'
@@ -878,9 +872,10 @@ def render_live_table(code: str, pid: str) -> None:
         # ---------------- PHASE 4: ACTIVE ZERO-SCROLL GAMEPLAY ---------------- #
         cur_player = room["players"][room["turn_idx"]]
         is_my_turn = cur_player["id"] == pid
+        caller_id = room.get("cabo_caller")
 
-        if room["caho_caller"] is not None:
-            caller_n = next((p["name"] for p in room["players"] if p["id"] == room["caho_caller"]), "")
+        if caller_id is not None:
+            caller_n = next((p["name"] for p in room["players"] if p["id"] == caller_id), "")
             banner_cls = "caho-alert"
             banner_txt = f"🚨 CABO BY {caller_n.upper()}! ({room['final_turns_left']} left) · Turn: {cur_player['name']}"
         elif is_my_turn:
@@ -892,7 +887,7 @@ def render_live_table(code: str, pid: str) -> None:
 
         st.markdown(f'<div class="hud-bar {banner_cls}">{banner_txt}</div>', unsafe_allow_html=True)
 
-        # Compact Opponents Row (All in 1 horizontal row)
+        # Compact Opponents Row
         opponents = [p for p in room["players"] if p["id"] != pid]
         if opponents:
             opp_cols = st.columns(len(opponents))
@@ -909,7 +904,7 @@ def render_live_table(code: str, pid: str) -> None:
                         unsafe_allow_html=True,
                     )
 
-        # Center Table: Deck | Discard | Action Console (Forced Horizontal via marker)
+        # Center Table: Deck | Discard | Action Console
         st.markdown('<div class="center-table-marker" style="display:none;"></div>', unsafe_allow_html=True)
         mid_l, mid_c, mid_r = st.columns([0.88, 0.88, 1.85])
 
@@ -947,9 +942,9 @@ def render_live_table(code: str, pid: str) -> None:
 
         with mid_r:
             with st.container(border=True):
-                if is_my_turn and room["turn_stage"] == "CHOOSE_DRAW" and room["caho_caller"] is None:
+                if is_my_turn and room["turn_stage"] == "CHOOSE_DRAW" and caller_id is None:
                     if st.button("📣 SHOUT CABO!", use_container_width=True):
-                        room["caho_caller"] = pid
+                        room["cabo_caller"] = pid
                         room["final_turns_left"] = len(room["players"]) - 1
                         log_event(room, f"🚨 **{me['name']} shouted CABO!**")
                         room["turn_idx"] = (room["turn_idx"] + 1) % len(room["players"])
@@ -1094,7 +1089,6 @@ def render_live_table(code: str, pid: str) -> None:
                             finish_turn(room)
                             st.rerun()
 
-                # Compact 2-line live table feed
                 for entry in reversed(room["logs"][-2:]):
                     st.markdown(f'<div class="ticker-line">{entry}</div>', unsafe_allow_html=True)
 
