@@ -1,6 +1,6 @@
 """
-CABO — Mobile-First Single-Screen Multiplayer Card Game (2 to 6 Players)
-Zero-Scroll Phone Viewport Edition for Streamlit Community Cloud
+CABO — Spacious Mobile-First Single-Screen Multiplayer Card Game (2 to 6 Players)
+Clean Zero-Scroll Phone Layout for Streamlit Community Cloud
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ st.set_page_config(
 )
 
 # --------------------------------------------------------------------------- #
-# Mobile-First Zero-Scroll Casino Felt Table CSS
+# Spacious Mobile Casino Felt Table CSS
 # --------------------------------------------------------------------------- #
 CSS = """
 <style>
@@ -30,7 +30,7 @@ html, body, .stApp, .stApp p, .stApp label, .stApp input,
 }
 
 .stApp {
-  background: radial-gradient(circle at 50% 25%, #065F46 0%, #064E3B 45%, #022C22 100%) !important;
+  background: radial-gradient(circle at 50% 20%, #065F46 0%, #064E3B 48%, #022C22 100%) !important;
   color: #F8FAFC !important;
   overflow-x: hidden !important;
 }
@@ -40,16 +40,16 @@ html, body, .stApp, .stApp p, .stApp label, .stApp input,
 }
 
 .block-container {
-  padding: 0.35rem 0.55rem 0.5rem 0.55rem !important;
-  max-width: 960px !important;
+  padding: 0.45rem 0.65rem 0.6rem 0.65rem !important;
+  max-width: 680px !important;
 }
 
-/* CRITICAL FOR MOBILE: Keep columns side-by-side on phones */
+/* Keep horizontal rows side-by-side with comfortable breathing room */
 div[data-testid="stHorizontalBlock"] {
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
-  gap: 0.35rem !important;
+  gap: 0.48rem !important;
   align-items: stretch !important;
 }
 div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {
@@ -57,39 +57,30 @@ div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {
   flex: 1 1 0% !important;
   width: auto !important;
 }
-.center-table-marker + div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(1) {
-  flex: 0.88 1 0% !important;
-}
-.center-table-marker + div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(2) {
-  flex: 0.88 1 0% !important;
-}
-.center-table-marker + div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(3) {
-  flex: 1.85 1 0% !important;
-}
 
+/* Spacious vertical rhythm between sections */
 div[data-testid="stVerticalBlock"] {
-  gap: 0.32rem !important;
+  gap: 0.48rem !important;
 }
 
 .stMarkdown, .stCaption, label, h1, h2, h3, h4 {
   color: #F8FAFC !important;
 }
 
+/* Clean, Well-Proportioned Touch Buttons */
 .stButton > button, [data-testid="stPopover"] > button {
-  border-radius: 9px !important;
+  border-radius: 10px !important;
   font-weight: 800 !important;
-  font-size: 0.72rem !important;
-  padding: 0.22rem 0.35rem !important;
-  min-height: 1.95rem !important;
+  font-size: 0.76rem !important;
+  padding: 0.32rem 0.4rem !important;
+  min-height: 2.15rem !important;
   height: auto !important;
   line-height: 1.15 !important;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
-  background: rgba(6, 78, 59, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  background: rgba(6, 78, 59, 0.92) !important;
   color: #ECFDF5 !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28) !important;
   white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
 }
 .stButton > button:hover {
   border-color: #FBBF24 !important;
@@ -108,71 +99,67 @@ div[data-baseweb="select"] > div {
   background: rgba(2, 44, 34, 0.92) !important;
   color: #FFFFFF !important;
   border: 1px solid rgba(251, 191, 36, 0.5) !important;
-  border-radius: 8px !important;
-  min-height: 1.95rem !important;
-  font-size: 0.78rem !important;
-  padding-top: 2px !important;
-  padding-bottom: 2px !important;
+  border-radius: 9px !important;
+  min-height: 2.15rem !important;
+  font-size: 0.82rem !important;
 }
 
 div[data-testid="stVerticalBlockBorderWrapper"] {
-  background: rgba(2, 44, 34, 0.68) !important;
+  background: rgba(2, 44, 34, 0.65) !important;
   border: 1px solid rgba(251, 191, 36, 0.35) !important;
-  border-radius: 12px !important;
-  padding: 0.45rem 0.55rem !important;
+  border-radius: 14px !important;
+  padding: 0.65rem 0.75rem !important;
 }
 
+/* Slim Single-Line Top Bar */
 .cabo-topbar {
   background: linear-gradient(135deg, #022C22 0%, #064E3B 50%, #022C22 100%);
   border: 1.5px solid #F59E0B;
   border-radius: 12px;
-  padding: 6px 12px;
+  padding: 7px 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 .cabo-logo {
   font-family: 'Cinzel', serif !important;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 900;
-  letter-spacing: 0.1em;
-  background: linear-gradient(180deg, #FEF08A 0%, #F59E0B 65%, #B45309 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  line-height: 1;
-}
-.cabo-meta {
-  font-size: 0.68rem;
-  color: #A7F3D0;
-  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #FDE68A !important;
+  white-space: nowrap;
 }
 .room-chip {
   background: #0F172A;
   border: 1.5px dashed #FBBF24;
   color: #FDE68A;
-  padding: 3px 10px;
+  padding: 2px 9px;
   border-radius: 999px;
   font-weight: 800;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
 }
 
+/* Turn & Latest Action HUD */
 .hud-bar {
-  border-radius: 9px;
-  padding: 5px 10px;
+  border-radius: 11px;
+  padding: 7px 12px;
   font-weight: 800;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   text-align: center;
   background: rgba(2, 44, 34, 0.88);
   border: 1px solid rgba(167, 243, 208, 0.35);
   color: #ECFDF5;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+.hud-sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #A7F3D0;
+  margin-top: 2px;
 }
 .hud-bar.my-turn {
-  background: linear-gradient(90deg, rgba(245, 158, 11, 0.28), rgba(16, 185, 129, 0.32), rgba(245, 158, 11, 0.28));
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.25), rgba(16, 185, 129, 0.3), rgba(245, 158, 11, 0.25));
   border: 1.5px solid #FBBF24;
   color: #FEF08A;
 }
@@ -180,52 +167,49 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
   background: linear-gradient(90deg, #7F1D1D, #B91C1C, #7F1D1D);
   border: 1.5px solid #FCA5A5;
   color: #FFFFFF;
-  animation: pulseCabo 1.4s infinite;
-}
-@keyframes pulseCabo {
-  0%, 100% { box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); }
-  50% { box-shadow: 0 0 18px rgba(252, 165, 165, 0.9); }
 }
 
+/* Opponent Seat Pods */
 .seat-pod {
   background: rgba(2, 44, 34, 0.82);
   border: 1px solid rgba(167, 243, 208, 0.28);
-  border-radius: 9px;
-  padding: 4px 5px;
+  border-radius: 10px;
+  padding: 6px 8px;
   text-align: center;
 }
 .seat-pod.active-seat {
   border: 1.5px solid #FBBF24;
   background: rgba(6, 95, 70, 0.96);
-  box-shadow: 0 0 10px rgba(251, 191, 36, 0.35);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.32);
 }
 .mini-fan {
   display: flex;
   justify-content: center;
-  gap: 2px;
-  margin-top: 2px;
+  gap: 3px;
+  margin-top: 3px;
 }
 .mini-card {
-  width: 9px;
-  height: 13px;
+  width: 10px;
+  height: 14px;
   border-radius: 2px;
   background: linear-gradient(135deg, #1E1B4B, #4338CA);
   border: 1px solid #FBBF24;
   display: inline-block;
 }
 
+/* Spacious Playing Cards */
 .play-card {
-  border-radius: 10px;
-  padding: 5px 6px;
-  height: 88px;
+  border-radius: 12px;
+  padding: 7px 8px;
+  height: 98px;
   background: linear-gradient(165deg, #FFFFFF 0%, #F1F5F9 100%);
   border: 1.5px solid #E2E8F0;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.38);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   user-select: none;
 }
 .play-card.red {
@@ -243,42 +227,43 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 }
 .corner-tl {
   align-self: flex-start;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 800;
   line-height: 1;
 }
 .center-pip {
-  font-size: 1.35rem;
+  font-size: 1.55rem;
   font-weight: 900;
   line-height: 1;
 }
 .pts-pill {
-  font-size: 0.58rem;
+  font-size: 0.62rem;
   font-weight: 800;
-  padding: 1px 6px;
+  padding: 2px 8px;
   border-radius: 999px;
   background: #0F172A;
   color: #FDE68A !important;
 }
 
+/* Royal Card Back */
 .card-back-royal {
-  border-radius: 10px;
-  padding: 5px;
-  height: 88px;
+  border-radius: 12px;
+  padding: 6px;
+  height: 98px;
   background: radial-gradient(circle at center, #312E81 0%, #1E1B4B 75%, #0F172A 100%);
   border: 1.5px solid #F59E0B;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 .card-back-inner {
   border: 1px dashed rgba(253, 230, 138, 0.65);
-  border-radius: 7px;
+  border-radius: 8px;
   width: 100%;
-  height: 74px;
+  height: 82px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -286,38 +271,28 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 }
 .card-back-title {
   font-family: 'Cinzel', serif !important;
-  font-size: 0.92rem;
+  font-size: 0.96rem;
   font-weight: 900;
   letter-spacing: 0.08em;
   color: #FDE68A !important;
 }
 .card-slot-tag {
-  font-size: 0.56rem;
+  font-size: 0.6rem;
   font-weight: 700;
   color: #A7F3D0 !important;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   margin-bottom: 2px;
 }
 .deck-stack {
-  box-shadow: 0 2px 0 #1E1B4B, 0 3px 0 #F59E0B, 0 6px 12px rgba(0, 0, 0, 0.5) !important;
+  box-shadow: 0 2px 0 #1E1B4B, 0 3px 0 #F59E0B, 0 7px 14px rgba(0, 0, 0, 0.48) !important;
 }
 
-.ticker-line {
-  font-size: 0.68rem;
-  color: #D1FAE5 !important;
-  padding: 3px 6px;
-  border-left: 2px solid #F59E0B;
-  background: rgba(6, 78, 59, 0.55);
-  border-radius: 0 5px 5px 0;
-  margin-bottom: 3px;
-  line-height: 1.25;
-}
-.pile-label {
+.section-label {
   text-align: center;
   font-weight: 800;
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   color: #FDE68A;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.07em;
   margin-bottom: 2px;
 }
 </style>
@@ -422,13 +397,13 @@ def render_card_html(
 ) -> str:
     if not face_up:
         stack_cls = "deck-stack" if is_deck else ""
-        sub_txt = slot_label if slot_label else "TAP"
+        sub_txt = slot_label if slot_label else "CARD"
         return (
             f'<div class="card-back-royal {stack_cls}">'
             f'<div class="card-back-inner">'
             f'<div class="card-slot-tag">{sub_txt}</div>'
             f'<div class="card-back-title">CABO</div>'
-            f'<div style="font-size:0.58rem;color:#FBBF24;">♠♥♦♣</div>'
+            f'<div style="font-size:0.6rem;color:#FBBF24;margin-top:2px;">♠ ♥ ♦ ♣</div>'
             f'</div>'
             f'</div>'
         )
@@ -449,7 +424,7 @@ def render_card_html(
         corner = f"{rank}{suit}"
         center = f"{rank}{suit}"
 
-    slot_badge = f'<span style="font-size:0.56rem;color:#64748B;font-weight:700;">{slot_label}</span>' if slot_label else ""
+    slot_badge = f'<span style="font-size:0.58rem;color:#64748B;font-weight:700;">{slot_label}</span>' if slot_label else ""
     return (
         f'<div class="play-card {cls}">'
         f'<div style="width:100%;display:flex;justify-content:space-between;align-items:center;">'
@@ -486,7 +461,7 @@ def draw_from_deck(room: dict) -> dict:
             room["deck"] = room["discard"][:]
             random.shuffle(room["deck"])
             room["discard"] = [top]
-            log_event(room, "♻️ Discard pile reshuffled into Deck.")
+            log_event(room, "♻️ Discard reshuffled into Deck.")
         else:
             room["deck"] = build_deck()
     touch_room(room)
@@ -535,7 +510,7 @@ def finish_turn(room: dict) -> None:
 
     room["turn_idx"] = (room["turn_idx"] + 1) % len(room["players"])
     nxt = room["players"][room["turn_idx"]]["name"]
-    log_event(room, f"👉 Turn: **{nxt}**")
+    log_event(room, f"👉 Turn passed to {nxt}")
 
 
 def end_round(room: dict) -> None:
@@ -561,7 +536,7 @@ def end_round(room: dict) -> None:
             p["total_score"] += hand_pts
 
     caller_name = next((p["name"] for p in room["players"] if p["id"] == caller_id), "Player")
-    log_event(room, f"🏁 Round {room['round_num']} ended! **{caller_name}** called CABO!")
+    log_event(room, f"🏁 Round {room['round_num']} ended! {caller_name} called CABO!")
 
 
 # --------------------------------------------------------------------------- #
@@ -605,15 +580,14 @@ def render_lobby() -> None:
 
     st.markdown(
         '<div class="cabo-topbar">'
-        '<div><div class="cabo-logo">🃏 CABO</div>'
-        '<div class="cabo-meta">2–6 Players · Real-Time Table</div></div>'
+        '<div class="cabo-logo">🃏 CABO · 2–6 PLAYERS</div>'
         '<div class="room-chip">ONLINE</div>'
         '</div>',
         unsafe_allow_html=True,
     )
 
     with st.container(border=True):
-        c_name, c_rule = st.columns([3.5, 1.1], vertical_alignment="bottom")
+        c_name, c_rule = st.columns([3.2, 1.2], vertical_alignment="bottom")
         name = c_name.text_input(
             "Your Nickname",
             value=st.session_state["player_name"],
@@ -711,7 +685,7 @@ def render_lobby() -> None:
                                         "initial_peek_indices": [],
                                     }
                                 )
-                                log_event(room, f"👋 **{name.strip()}** joined!")
+                                log_event(room, f"👋 {name.strip()} joined!")
                             touch_room(room)
 
                         st.session_state["player_name"] = name.strip()
@@ -721,7 +695,7 @@ def render_lobby() -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Live Synchronized Game Table (Single-Viewport Phone Layout)
+# Live Synchronized Game Table (Spacious Mobile Layout)
 # --------------------------------------------------------------------------- #
 @st.fragment(run_every=1.5)
 def render_live_table(code: str, pid: str) -> None:
@@ -736,7 +710,6 @@ def render_live_table(code: str, pid: str) -> None:
                 st.rerun()
             return
 
-        # Migrate legacy key if present
         if "caho_caller" in room and "cabo_caller" not in room:
             room["cabo_caller"] = room.pop("caho_caller")
 
@@ -747,13 +720,12 @@ def render_live_table(code: str, pid: str) -> None:
             st.rerun()
             return
 
-        # Ultra-Compact Top Header + Rules + Leave in 1 Strip
-        h1, h2, h3 = st.columns([3.4, 0.9, 0.9], vertical_alignment="center")
+        # Clean Top Bar: Brand + Code on Left | Rules & Exit on Right
+        h1, h2, h3 = st.columns([3.2, 1.0, 0.9], vertical_alignment="center")
         with h1:
             st.markdown(
                 f'<div class="cabo-topbar">'
-                f'<div><div class="cabo-logo">🃏 CABO · R{max(1, room["round_num"])}</div>'
-                f'<div class="cabo-meta">{len(room["players"])}/6 Seated · Pts: {me["total_score"]}</div></div>'
+                f'<div class="cabo-logo">🃏 CABO · R{max(1, room["round_num"])} · {me["total_score"]}p</div>'
                 f'<div class="room-chip">{code}</div>'
                 f'</div>',
                 unsafe_allow_html=True,
@@ -770,7 +742,7 @@ def render_live_table(code: str, pid: str) -> None:
                         room["host_id"] = room["players"][0]["id"]
                     if room["turn_idx"] >= len(room["players"]):
                         room["turn_idx"] = 0
-                    log_event(room, f"🚶 **{me['name']}** left.")
+                    log_event(room, f"🚶 {me['name']} left.")
                 st.session_state["room_code"] = ""
                 st.query_params.clear()
                 st.rerun()
@@ -778,7 +750,7 @@ def render_live_table(code: str, pid: str) -> None:
         # ---------------- PHASE 1: WAITING LOBBY ---------------- #
         if room["phase"] == "LOBBY":
             with st.container(border=True):
-                st.markdown(f"**🪑 Waiting Lobby ({len(room['players'])}/6) — Share Code `{code}`**")
+                st.markdown(f"**🪑 Table Lobby ({len(room['players'])}/6) — Code: `{code}`**")
                 seat_cols = st.columns(len(room["players"]))
                 for idx, p in enumerate(room["players"]):
                     crown = "👑" if p["id"] == room["host_id"] else "🪑"
@@ -786,7 +758,7 @@ def render_live_table(code: str, pid: str) -> None:
                     with seat_cols[idx]:
                         st.markdown(
                             f'<div class="seat-pod active-seat">'
-                            f'<div style="font-size:0.75rem;font-weight:800;">{crown} {p["name"]}{you}</div>'
+                            f'<div style="font-size:0.78rem;font-weight:800;">{crown} {p["name"]}{you}</div>'
                             f'<div class="mini-fan"><span class="mini-card"></span><span class="mini-card"></span><span class="mini-card"></span><span class="mini-card"></span></div>'
                             f'</div>',
                             unsafe_allow_html=True,
@@ -830,11 +802,11 @@ def render_live_table(code: str, pid: str) -> None:
             if len(peeked) == 2 and not me["initial_peek_done"]:
                 if st.button("✅ Memorized — Ready!", type="primary", use_container_width=True):
                     me["initial_peek_done"] = True
-                    log_event(room, f"✅ **{me['name']}** ready.")
+                    log_event(room, f"✅ {me['name']} ready.")
                     if all(p["initial_peek_done"] for p in room["players"]):
                         room["phase"] = "PLAYING"
                         first_p = room["players"][room["turn_idx"]]["name"]
-                        log_event(room, f"🔥 **{first_p}** goes first!")
+                        log_event(room, f"🔥 {first_p} goes first!")
                     st.rerun()
             elif me["initial_peek_done"]:
                 waiting = [p["name"] for p in room["players"] if not p["initial_peek_done"]]
@@ -855,8 +827,9 @@ def render_live_table(code: str, pid: str) -> None:
                 caller_badge = " 📣CABO" if p["id"] == caller_id else ""
                 cards_str = " ".join(f"[{c['rank']}{c['suit']}:{c['points']}]" for c in p["hand"])
                 st.markdown(
-                    f'<div class="ticker-line">'
-                    f'<b>{medal} {p["name"]}{caller_badge}</b> · +{p["round_delta"]} pts (Total: <b>{p["total_score"]}</b>) · {cards_str}'
+                    f'<div class="hud-bar" style="text-align:left;margin-bottom:4px;">'
+                    f'{medal} <b>{p["name"]}{caller_badge}</b> · +{p["round_delta"]}p (Total: <b>{p["total_score"]}p</b>)<br>'
+                    f'<span class="hud-sub">{cards_str}</span>'
                     f'</div>',
                     unsafe_allow_html=True,
                 )
@@ -869,10 +842,11 @@ def render_live_table(code: str, pid: str) -> None:
                 st.caption("Waiting for host to deal next round...")
             return
 
-        # ---------------- PHASE 4: ACTIVE ZERO-SCROLL GAMEPLAY ---------------- #
+        # ---------------- PHASE 4: ACTIVE SPACIOUS GAMEPLAY ---------------- #
         cur_player = room["players"][room["turn_idx"]]
         is_my_turn = cur_player["id"] == pid
         caller_id = room.get("cabo_caller")
+        latest_log = room["logs"][-1].replace("**", "") if room["logs"] else ""
 
         if caller_id is not None:
             caller_n = next((p["name"] for p in room["players"] if p["id"] == caller_id), "")
@@ -880,14 +854,20 @@ def render_live_table(code: str, pid: str) -> None:
             banner_txt = f"🚨 CABO BY {caller_n.upper()}! ({room['final_turns_left']} left) · Turn: {cur_player['name']}"
         elif is_my_turn:
             banner_cls = "my-turn"
-            banner_txt = f"⭐ YOUR TURN ({me['name'].upper()}) — Draw or Shout CABO!"
+            banner_txt = f"⭐ YOUR TURN ({me['name'].upper()})"
         else:
             banner_cls = ""
             banner_txt = f"⏳ {cur_player['name']}'s turn..."
 
-        st.markdown(f'<div class="hud-bar {banner_cls}">{banner_txt}</div>', unsafe_allow_html=True)
+        st.markdown(
+            f'<div class="hud-bar {banner_cls}">'
+            f'<div>{banner_txt}</div>'
+            f'<div class="hud-sub">{latest_log}</div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
 
-        # Compact Opponents Row
+        # Opponents Strip
         opponents = [p for p in room["players"] if p["id"] != pid]
         if opponents:
             opp_cols = st.columns(len(opponents))
@@ -898,201 +878,195 @@ def render_live_table(code: str, pid: str) -> None:
                     turn_dot = "🟡" if active_cls else f"{opp['total_score']}p"
                     st.markdown(
                         f'<div class="seat-pod {active_cls}">'
-                        f'<div style="font-size:0.72rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{turn_dot} {opp["name"]}</div>'
+                        f'<div style="font-size:0.75rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{turn_dot} {opp["name"]}</div>'
                         f'<div class="mini-fan">{fan_html}</div>'
                         f'</div>',
                         unsafe_allow_html=True,
                     )
 
-        # Center Table: Deck | Discard | Action Console
-        st.markdown('<div class="center-table-marker" style="display:none;"></div>', unsafe_allow_html=True)
-        mid_l, mid_c, mid_r = st.columns([0.88, 0.88, 1.85])
+        # Spacious 2-Column Center Table: Draw Deck (50%) + Discard Pile (50%)
+        top_discard = room["discard"][-1] if room["discard"] else None
+        mid_l, mid_r = st.columns(2)
 
         with mid_l:
-            st.markdown(f"<div class='pile-label'>DECK ({len(room['deck'])})</div>", unsafe_allow_html=True)
+            st.markdown(f"<div class='section-label'>DRAW DECK ({len(room['deck'])})</div>", unsafe_allow_html=True)
             st.markdown(
-                render_card_html({}, face_up=False, slot_label="DRAW", is_deck=True),
+                render_card_html({}, face_up=False, slot_label="DECK", is_deck=True),
                 unsafe_allow_html=True,
             )
             if is_my_turn and room["turn_stage"] == "CHOOSE_DRAW":
-                if st.button("🃏 Draw", type="primary", use_container_width=True):
+                if st.button("🃏 Draw Deck", type="primary", use_container_width=True):
                     c = draw_from_deck(room)
                     room["drawn_card"] = c
                     room["drawn_from"] = "DECK"
                     room["turn_stage"] = "HOLDING_DRAWN"
-                    log_event(room, f"🃏 **{me['name']}** drew from Deck.")
+                    log_event(room, f"🃏 {me['name']} drew from Deck.")
                     st.rerun()
 
-        with mid_c:
-            st.markdown("<div class='pile-label'>DISCARD</div>", unsafe_allow_html=True)
-            top_discard = room["discard"][-1] if room["discard"] else None
+        with mid_r:
+            st.markdown("<div class='section-label'>DISCARD PILE</div>", unsafe_allow_html=True)
             if top_discard:
                 st.markdown(
                     render_card_html(top_discard, face_up=True, slot_label="TOP"),
                     unsafe_allow_html=True,
                 )
                 if is_my_turn and room["turn_stage"] == "CHOOSE_DRAW":
-                    if st.button("♻️ Take", use_container_width=True):
+                    if st.button("♻️ Take Discard", use_container_width=True):
                         c = room["discard"].pop()
                         room["drawn_card"] = c
                         room["drawn_from"] = "DISCARD"
                         room["turn_stage"] = "HOLDING_DRAWN"
-                        log_event(room, f"♻️ **{me['name']}** took **{c['rank']}{c['suit']}**.")
+                        log_event(room, f"♻️ {me['name']} took {c['rank']}{c['suit']}.")
                         st.rerun()
 
-        with mid_r:
+        # Contextual Turn Action Bar (Only appears when it's YOUR turn to act)
+        if is_my_turn and room["turn_stage"] == "CHOOSE_DRAW" and caller_id is None:
+            if st.button("📣 SHOUT CABO! (End Round)", use_container_width=True):
+                room["cabo_caller"] = pid
+                room["final_turns_left"] = len(room["players"]) - 1
+                log_event(room, f"🚨 {me['name']} shouted CABO!")
+                room["turn_idx"] = (room["turn_idx"] + 1) % len(room["players"])
+                st.rerun()
+
+        elif is_my_turn and room["turn_stage"] == "HOLDING_DRAWN" and room["drawn_card"]:
+            dc = room["drawn_card"]
             with st.container(border=True):
-                if is_my_turn and room["turn_stage"] == "CHOOSE_DRAW" and caller_id is None:
-                    if st.button("📣 SHOUT CABO!", use_container_width=True):
-                        room["cabo_caller"] = pid
-                        room["final_turns_left"] = len(room["players"]) - 1
-                        log_event(room, f"🚨 **{me['name']} shouted CABO!**")
-                        room["turn_idx"] = (room["turn_idx"] + 1) % len(room["players"])
-                        st.rerun()
-
-                if is_my_turn and room["turn_stage"] == "HOLDING_DRAWN" and room["drawn_card"]:
-                    dc = room["drawn_card"]
-                    c_show, c_act = st.columns([0.9, 1.3], vertical_alignment="center")
-                    with c_show:
-                        st.markdown(render_card_html(dc, face_up=True, slot_label="HELD"), unsafe_allow_html=True)
-                    with c_act:
-                        st.caption("Tap **Swap** below or discard:")
-                        if room["drawn_from"] == "DECK":
-                            pwr = card_power(dc)
-                            btn_lbl = "🗑️ Use Power" if pwr else "🗑️ Discard"
-                            if st.button(btn_lbl, type="primary", use_container_width=True):
-                                room["discard"].append(dc)
-                                log_event(room, f"🗑️ **{me['name']}** discarded **{dc['rank']}{dc['suit']}**.")
-                                if pwr:
-                                    room["active_power"] = pwr
-                                    room["turn_stage"] = "USING_POWER"
-                                    st.rerun()
-                                else:
-                                    finish_turn(room)
-                                    st.rerun()
-
-                if is_my_turn and room["turn_stage"] == "USING_POWER":
-                    pwr = room["active_power"]
-                    st.caption(f"**{power_label(pwr)}**")
-
-                    if pwr == "PEEK_OWN":
-                        if room["temp_peek"] is None:
-                            p_slot = st.selectbox(
-                                "Slot",
-                                options=list(range(len(me["hand"]))),
-                                format_func=lambda x: f"My #{x + 1}",
-                                label_visibility="collapsed",
-                            )
-                            if st.button("👁️ Peek", type="primary", use_container_width=True):
-                                room["temp_peek"] = {"target": "OWN", "slot": p_slot}
-                                log_event(room, f"👁️ **{me['name']}** peeked own #{p_slot + 1}.")
+                c_show, c_act = st.columns([0.9, 1.5], vertical_alignment="center")
+                with c_show:
+                    st.markdown(render_card_html(dc, face_up=True, slot_label="HELD"), unsafe_allow_html=True)
+                with c_act:
+                    st.caption("Tap **🔄 #1–#4** below to swap, or discard:")
+                    if room["drawn_from"] == "DECK":
+                        pwr = card_power(dc)
+                        btn_lbl = f"🗑️ Discard & {power_label(pwr)}" if pwr else "🗑️ Discard Card"
+                        if st.button(btn_lbl, type="primary", use_container_width=True):
+                            room["discard"].append(dc)
+                            log_event(room, f"🗑️ {me['name']} discarded {dc['rank']}{dc['suit']}.")
+                            if pwr:
+                                room["active_power"] = pwr
+                                room["turn_stage"] = "USING_POWER"
                                 st.rerun()
-                        else:
-                            s_idx = room["temp_peek"]["slot"]
-                            st.markdown(
-                                render_card_html(me["hand"][s_idx], face_up=True, slot_label=f"#{s_idx + 1}"),
-                                unsafe_allow_html=True,
-                            )
-                            if st.button("✅ Done", type="primary", use_container_width=True):
+                            else:
                                 finish_turn(room)
                                 st.rerun()
 
-                    elif pwr in ["SPY_OPP", "KING_LOOK_SWAP"]:
-                        if room["temp_peek"] is None:
-                            opp_map = {o["id"]: o for o in opponents}
-                            s1, s2 = st.columns(2)
-                            target_id = s1.selectbox(
-                                "Opp",
-                                options=list(opp_map.keys()),
-                                format_func=lambda oid: opp_map[oid]["name"],
-                                label_visibility="collapsed",
-                            )
-                            target_opp = opp_map[target_id]
-                            o_slot = s2.selectbox(
-                                "Slot",
-                                options=list(range(len(target_opp["hand"]))),
-                                format_func=lambda x: f"#{x + 1}",
-                                label_visibility="collapsed",
-                            )
-                            if st.button("🕵️ Spy", type="primary", use_container_width=True):
-                                room["temp_peek"] = {"target": "OPP", "opp_id": target_id, "slot": o_slot}
-                                log_event(room, f"🕵️ **{me['name']}** spied **{target_opp['name']}** #{o_slot + 1}.")
-                                st.rerun()
-                        else:
-                            info = room["temp_peek"]
-                            target_opp = next(o for o in opponents if o["id"] == info["opp_id"])
-                            o_slot = info["slot"]
-                            st.markdown(
-                                render_card_html(
-                                    target_opp["hand"][o_slot],
-                                    face_up=True,
-                                    slot_label=f"{target_opp['name']} #{o_slot + 1}",
-                                ),
-                                unsafe_allow_html=True,
-                            )
-                            if pwr == "KING_LOOK_SWAP":
-                                my_s = st.selectbox(
-                                    "My card",
-                                    options=list(range(len(me["hand"]))),
-                                    format_func=lambda x: f"Swap My #{x + 1}",
-                                    label_visibility="collapsed",
-                                )
-                                c_sw1, c_sw2 = st.columns(2)
-                                if c_sw1.button("🔄 Swap", type="primary", use_container_width=True):
-                                    me["hand"][my_s], target_opp["hand"][o_slot] = (
-                                        target_opp["hand"][o_slot],
-                                        me["hand"][my_s],
-                                    )
-                                    log_event(room, f"👑 **{me['name']}** swapped #{my_s + 1} ↔ **{target_opp['name']}** #{o_slot + 1}!")
-                                    finish_turn(room)
-                                    st.rerun()
-                                if c_sw2.button("⏭️ Skip", use_container_width=True):
-                                    finish_turn(room)
-                                    st.rerun()
-                            else:
-                                if st.button("✅ Done", type="primary", use_container_width=True):
-                                    finish_turn(room)
-                                    st.rerun()
+        elif is_my_turn and room["turn_stage"] == "USING_POWER":
+            pwr = room["active_power"]
+            with st.container(border=True):
+                st.caption(f"**Power Active:** {power_label(pwr)}")
 
-                    elif pwr == "BLIND_SWAP":
-                        opp_map = {o["id"]: o for o in opponents}
-                        b1, b2, b3 = st.columns(3)
-                        my_s = b1.selectbox(
-                            "Mine",
-                            options=list(range(len(me["hand"]))),
-                            format_func=lambda x: f"My #{x + 1}",
-                            label_visibility="collapsed",
+                if pwr == "PEEK_OWN":
+                    if room["temp_peek"] is None:
+                        p_cols = st.columns(len(me["hand"]))
+                        for i in range(len(me["hand"])):
+                            if p_cols[i].button(f"👁️ #{i + 1}", key=f"pwr_own_{i}", type="primary", use_container_width=True):
+                                room["temp_peek"] = {"target": "OWN", "slot": i}
+                                log_event(room, f"👁️ {me['name']} peeked own #{i + 1}.")
+                                st.rerun()
+                    else:
+                        s_idx = room["temp_peek"]["slot"]
+                        st.markdown(
+                            render_card_html(me["hand"][s_idx], face_up=True, slot_label=f"Your #{s_idx + 1}"),
+                            unsafe_allow_html=True,
                         )
-                        target_id = b2.selectbox(
-                            "Opp",
+                        if st.button("✅ Done Peeking", type="primary", use_container_width=True):
+                            finish_turn(room)
+                            st.rerun()
+
+                elif pwr in ["SPY_OPP", "KING_LOOK_SWAP"]:
+                    if room["temp_peek"] is None:
+                        opp_map = {o["id"]: o for o in opponents}
+                        s1, s2 = st.columns(2)
+                        target_id = s1.selectbox(
+                            "Opponent",
                             options=list(opp_map.keys()),
                             format_func=lambda oid: opp_map[oid]["name"],
                             label_visibility="collapsed",
                         )
                         target_opp = opp_map[target_id]
-                        o_slot = b3.selectbox(
-                            "Theirs",
+                        o_slot = s2.selectbox(
+                            "Card Slot",
                             options=list(range(len(target_opp["hand"]))),
-                            format_func=lambda x: f"#{x + 1}",
+                            format_func=lambda x: f"Card #{x + 1}",
                             label_visibility="collapsed",
                         )
-                        c_b1, c_b2 = st.columns(2)
-                        if c_b1.button("🔄 Swap", type="primary", use_container_width=True):
-                            me["hand"][my_s], target_opp["hand"][o_slot] = (
+                        if st.button("🕵️ Spy Card", type="primary", use_container_width=True):
+                            room["temp_peek"] = {"target": "OPP", "opp_id": target_id, "slot": o_slot}
+                            log_event(room, f"🕵️ {me['name']} spied {target_opp['name']} #{o_slot + 1}.")
+                            st.rerun()
+                    else:
+                        info = room["temp_peek"]
+                        target_opp = next(o for o in opponents if o["id"] == info["opp_id"])
+                        o_slot = info["slot"]
+                        st.markdown(
+                            render_card_html(
                                 target_opp["hand"][o_slot],
-                                me["hand"][my_s],
+                                face_up=True,
+                                slot_label=f"{target_opp['name']} #{o_slot + 1}",
+                            ),
+                            unsafe_allow_html=True,
+                        )
+                        if pwr == "KING_LOOK_SWAP":
+                            my_s = st.selectbox(
+                                "Swap with your card",
+                                options=list(range(len(me["hand"]))),
+                                format_func=lambda x: f"Swap My #{x + 1}",
+                                label_visibility="collapsed",
                             )
-                            log_event(room, f"🔄 **{me['name']}** swapped #{my_s + 1} ↔ **{target_opp['name']}** #{o_slot + 1}!")
-                            finish_turn(room)
-                            st.rerun()
-                        if c_b2.button("⏭️ Skip", use_container_width=True):
-                            finish_turn(room)
-                            st.rerun()
+                            c_sw1, c_sw2 = st.columns(2)
+                            if c_sw1.button("🔄 Swap", type="primary", use_container_width=True):
+                                me["hand"][my_s], target_opp["hand"][o_slot] = (
+                                    target_opp["hand"][o_slot],
+                                    me["hand"][my_s],
+                                )
+                                log_event(room, f"👑 {me['name']} swapped #{my_s + 1} ↔ {target_opp['name']} #{o_slot + 1}!")
+                                finish_turn(room)
+                                st.rerun()
+                            if c_sw2.button("⏭️ Skip", use_container_width=True):
+                                finish_turn(room)
+                                st.rerun()
+                        else:
+                            if st.button("✅ Done Spying", type="primary", use_container_width=True):
+                                finish_turn(room)
+                                st.rerun()
 
-                for entry in reversed(room["logs"][-2:]):
-                    st.markdown(f'<div class="ticker-line">{entry}</div>', unsafe_allow_html=True)
+                elif pwr == "BLIND_SWAP":
+                    opp_map = {o["id"]: o for o in opponents}
+                    b1, b2, b3 = st.columns(3)
+                    my_s = b1.selectbox(
+                        "Mine",
+                        options=list(range(len(me["hand"]))),
+                        format_func=lambda x: f"My #{x + 1}",
+                        label_visibility="collapsed",
+                    )
+                    target_id = b2.selectbox(
+                        "Opp",
+                        options=list(opp_map.keys()),
+                        format_func=lambda oid: opp_map[oid]["name"],
+                        label_visibility="collapsed",
+                    )
+                    target_opp = opp_map[target_id]
+                    o_slot = b3.selectbox(
+                        "Theirs",
+                        options=list(range(len(target_opp["hand"]))),
+                        format_func=lambda x: f"#{x + 1}",
+                        label_visibility="collapsed",
+                    )
+                    c_b1, c_b2 = st.columns(2)
+                    if c_b1.button("🔄 Swap", type="primary", use_container_width=True):
+                        me["hand"][my_s], target_opp["hand"][o_slot] = (
+                            target_opp["hand"][o_slot],
+                            me["hand"][my_s],
+                        )
+                        log_event(room, f"🔄 {me['name']} swapped #{my_s + 1} ↔ {target_opp['name']} #{o_slot + 1}!")
+                        finish_turn(room)
+                        st.rerun()
+                    if c_b2.button("⏭️ Skip", use_container_width=True):
+                        finish_turn(room)
+                        st.rerun()
 
-        # ---------------- PLAYER'S OWN HAND (SINGLE HORIZONTAL ROW) ---------------- #
+        # ---------------- PLAYER'S OWN HAND (SPACIOUS 4-CARD ROW) ---------------- #
+        st.markdown("<div class='section-label'>YOUR HAND</div>", unsafe_allow_html=True)
         hand_cols = st.columns(max(1, len(me["hand"])))
         for idx, card in enumerate(me["hand"]):
             with hand_cols[idx]:
@@ -1102,25 +1076,25 @@ def render_live_table(code: str, pid: str) -> None:
                 )
 
                 if is_my_turn and room["turn_stage"] == "HOLDING_DRAWN" and room["drawn_card"]:
-                    if st.button(f"🔄 Swap #{idx + 1}", key=f"swap_slot_{idx}", type="primary", use_container_width=True):
+                    if st.button(f"🔄 #{idx + 1}", key=f"swap_slot_{idx}", type="primary", use_container_width=True):
                         old_card = me["hand"][idx]
                         me["hand"][idx] = room["drawn_card"]
                         room["discard"].append(old_card)
-                        log_event(room, f"🔄 **{me['name']}** swapped #{idx + 1} → **{old_card['rank']}{old_card['suit']}**.")
+                        log_event(room, f"🔄 {me['name']} swapped #{idx + 1} → {old_card['rank']}{old_card['suit']}.")
                         finish_turn(room)
                         st.rerun()
 
                 elif top_discard and len(me["hand"]) > 1:
-                    if st.button(f"⚡ Match #{idx + 1}", key=f"match_slot_{idx}", use_container_width=True):
+                    if st.button(f"⚡ #{idx + 1}", key=f"match_slot_{idx}", use_container_width=True):
                         chosen = me["hand"][idx]
                         if chosen["rank"] == top_discard["rank"]:
                             popped = me["hand"].pop(idx)
                             room["discard"].append(popped)
-                            log_event(room, f"⚡ **SNAP!** **{me['name']}** matched **{popped['rank']}{popped['suit']}**!")
+                            log_event(room, f"⚡ SNAP! {me['name']} matched {popped['rank']}{popped['suit']}!")
                         else:
                             penalty = draw_from_deck(room)
                             me["hand"].append(penalty)
-                            log_event(room, f"❌ **Miss!** **{me['name']}** drew penalty (+1 card).")
+                            log_event(room, f"❌ Miss! {me['name']} drew penalty (+1 card).")
                         st.rerun()
 
 
